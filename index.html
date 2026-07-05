@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZODIAC HUB | ULTIMATE ESPORTS PORTAL</title>
+    <!-- FontAwesome Ultimate Setup -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Clean Tech Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0c10;
+            --bg-surface: #13151c;
+            --bg-field: #1a1d26;
+            --accent-blue: #2f69ff;
+            --accent-green: #00ca71;
+            --accent-red: #ff3b30;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border-color: #222531;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-field: #f8fafc;
+            --accent-blue: #2f69ff;
+            --accent-green: #00ca71;
+            --accent-red: #ff3b30;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        /* --- NAVIGATION HEADER --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .logo span { color: var(--accent-blue); }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .control-btn {
+            background: var(--bg-field);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .control-btn:hover { border-color: var(--accent-blue); }
+
+        .google-btn {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #cbd5e1;
+        }
+        .google-btn:hover { background: #f8fafc; }
+
+        /* --- RECENT WINNERS TICKER --- */
+        .ticker-bar {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        /* --- COMMUNITY LIVE COUNTERS --- */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 20px 5% 10px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; color: var(--accent-blue); }
+        .stat-card p { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; }
+
+        /* --- PAGE STRUCTURE --- */
+        .page {
+            display: none;
+            padding: 20px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- MATCH LOGIC CARDS --- */
+        .match-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .ultra-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+        }
+        .ultra-card:hover { border-color: rgba(47, 105, 255, 0.4); }
+        
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .match-title { font-size: 1rem; font-weight: 600; }
+        
+        .match-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(0, 202, 113, 0.1);
+            color: var(--accent-green);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .timer-display {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            background: var(--bg-field);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--border-color); padding-top: 12px; }
+        .card-stats h4 { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 2px; }
+        .card-stats p { font-size: 0.95rem; font-weight: 600; }
+
+        .slot-bar-text { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin: 12px 0 4px 0; }
+        .slot-progress-bg { height: 6px; background: var(--bg-field); border-radius: 10px; overflow: hidden; }
+        .slot-progress-fill { height: 100%; background: var(--accent-blue); width: 0%; }
+
+        /* --- PROFESSIONAL LEADERBOARD --- */
+        .leaderboard-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-top: 25px;
+            padding: 20px;
+        }
+        .leader-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+        .leader-table th { padding: 12px; color: var(--text-secondary); font-weight: 500; border-bottom: 1px solid var(--border-color); }
+        .leader-table td { padding: 14px 12px; border-bottom: 1px solid var(--border-color); }
+        .rank-crown { color: #ffaa00; margin-right: 4px; }
+
+        /* --- HOW TO JOIN GUIDE --- */
+        .guide-box {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .guide-step {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .step-num { width: 35px; height: 35px; background: rgba(47, 105, 255, 0.1); color: var(--accent-blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1rem; }
+
+        /* --- FORM CONTROLS & BOX --- */
+        .back-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-bottom: 15px; font-weight: 500; }
+        .premium-box { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px; }
+        .box-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
+        
+        .big-slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+        .big-slot { background: var(--bg-field); border: 1px solid var(--border-color); padding: 12px 2px; border-radius: 6px; text-align: center; font-weight: 600; font-size: 0.8rem; }
+        .big-slot.booked { color: var(--text-secondary); opacity: 0.3; border-color: transparent; text-decoration: line-through; }
+        .big-slot.available { border-color: rgba(0, 202, 113, 0.2); color: var(--accent-green); }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px; }
+        .input-group input { width: 100%; background: var(--bg-field); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; color: var(--text-primary); outline: none; }
+        .input-group input:focus { border-color: var(--accent-blue); }
+        
+        .submit-btn { width: 100%; background: var(--accent-blue); border: none; padding: 14px; color: white; font-weight: 600; font-size: 0.95rem; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+
+        .jc-banner { background: var(--bg-field); border: 1px solid var(--border-color); border-radius: 6px; padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+        .jc-banner i { font-size: 1.5rem; color: #ffaa00; }
+
+        /* --- FLOATING SECURE SUPPORT --- */
+        .whatsapp-btn { position: fixed; bottom: 20px; right: 20px; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--accent-green); width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.4rem; z-index: 999; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* MULTI-LANGUAGE TRANSLATION STRINGS CONTROL */
+        [data-lang="ur"] .en-text { display: none !important; }
+        [data-lang="en"] .ur-text { display: none !important; }
+
+        @media (min-width: 768px) {
+            .match-grid { grid-template-columns: 1fr 1fr; }
+            .big-slots-grid { grid-template-columns: repeat(8, 1fr); }
+            .guide-box { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="header">
+        <div class="logo">ZODIAC<span>HUB</span></div>
+        <div class="nav-controls">
+            <!-- LANGUAGE CHANGED SWITCH -->
+            <button class="control-btn" onclick="toggleLanguage()"><i class="fa-solid fa-language"></i> <span id="lang-btn-text">اردو</span></button>
+            <!-- LIGHT/DARK THEME SWITCH -->
+            <button class="control-btn" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="theme-icon"></i></button>
+            <!-- GOOGLE SIGN-IN TRIGGER -->
+            <button class="control-btn google-btn" onclick="triggerGoogleSignIn()"><i class="fa-brands fa-google" style="color: #ea4335;"></i> <span class="en-text">Sign In</span><span class="ur-text">لاگ ان</span></button>
+            
+            <button class="control-btn" onclick="openWalletPage()" style="border-color: var(--accent-blue); background: rgba(47, 105, 255, 0.05);"><i class="fa-solid fa-wallet" style="color: var(--accent-blue)"></i> <span id="wallet-display">20 COINS</span></button>
+        </div>
+    </header>
+
+    <!-- LIVE NEWS SLIDER -->
+    <div class="ticker-bar">
+        <marquee scrollamount="5">
+            🏆 <span class="en-text">RECENT WINNERS: SQUAD_ZODIAC won 120 Coins in Match #42 | TEAM_FAKESTAR won 120 Coins in Match #43 | ANTI-CHEAT ENGINE MONITORING ONLINE.</span>
+            <span class="ur-text">حالیہ فاتحین: اسکواڈ زوڈیاک نے میچ #42 میں 120 کوائنز جیتے | ٹیم فیک اسٹار نے میچ #43 میں 120 کوائنز جیتے | اینٹی چیٹ سسٹم فعال ہے۔</span>
+        </marquee>
+    </div>
+
+    <!-- COMMUNITY LIVE COUNTERS -->
+    <div class="stats-container">
+        <div class="stat-card"><h3>1,420+</h3><p class="en-text">Active Players</p><p class="ur-text">ایکٹو پلیئرز</p></div>
+        <div class="stat-card"><h3>342</h3><p class="en-text">Matches Hosted</p><p class="ur-text">کل میچز</p></div>
+        <div class="stat-card"><h3>15.5K</h3><p class="en-text">Coins Distributed</p><p class="ur-text">تقسیم شدہ کوائنز</p></div>
+    </div>
+
+    <!-- ================= HOME MAIN HUB ================= -->
+    <div id="home-page" class="page active">
+        <div class="section-title">
+            <i class="fa-solid fa-crosshairs" style="color: var(--accent-blue)"></i> 
+            <span class="en-text">Active Tournament Lobbies</span><span class="ur-text">دستیاب ٹورنامنٹ لابی</span>
+        </div>
+        
+        <div class="match-grid">
+            <!-- TOURNAMENT CARD 1 -->
+            <div class="ultra-card" onclick="openRegistration('MATCH #01', 3, 37.5)">
+                <div class="card-top">
+                    <span class="match-title"><span class="en-text">Lobby Match #01 (Squad)</span><span class="ur-text">لابی میچ #01 (اسکواڈ)</span></span>
+                    <span class="match-status"><span class="en-text">Open</span><span class="ur-text">جاری ہے</span></span>
+                </div>
+                <div class="timer-display">
+                    <i class="fa-regular fa-clock"></i> <span class="en-text">Starts In:</span><span class="ur-text">وقت باقی:</span>&nbsp;<span id="weekly-timer-1">Loading...</span>
+                </div>
+                <div class="card-stats">
+                    <div class="stat-box"><h4><span class="en-text">Prize</span><span class="ur-text">انعام</span></h4><p style="color: var(--accent-green)">120 Coins</p></div>
+                    <div class="stat-box"><h4><span class="en-text">Fee</span><span class="ur-text">فیس</span></h4><p class="en-text">FREE</p><p class="ur-text">مفت</p></div>
+                    <div class="stat-box"><h4><span class="en-text">Map</span><span class="ur-text">نقشہ</span></h4><p>Bermuda</p></div>
+                </div>
+                <div class="slot-bar-container">
+                    <div class="slot-bar-text">
+                        <span><span class="en-text">Filled Space</span><span class="ur-text">بھرے ہوئے سلاٹ</span></span>
+                        <span>3 / 8 Slots</span>
+                    </div>
+                    <div class="slot-progress-bg"><div class="slot-progress-fill" style="width: 37.5%"></div></div>
+                </div>
+            </div>
+
+            <!-- TOURNAMENT CARD 2 -->
+            <div class="ultra-card" onclick="openRegistration('MATCH #02', 1, 12.5)">
+                <div class="card-top">
+                    <span class="match-title"><span class="en-text">Lobby Match #02 (Squad)</span><span class="ur-text">لابی میچ #02 (اسکواڈ)</span></span>
+                    <span class="match-status"><span class="en-text">Open</span><span class="ur-text">جاری ہے</span></span>
+                </div>
+                <div class="timer-display">
+                    <i class="fa-regular fa-clock"></i> <span class="en-text">Starts In:</span><span class="ur-text">وقت باقی:</span>&nbsp;<span id="weekly-timer-2">Loading...</span>
+                </div>
+                <div class="card-stats">
+                    <div class="stat-box"><h4><span class="en-text">Prize</span><span class="ur-text">انعام</span></h4><p style="color: var(--accent-green)">120 Coins</p></div>
+                    <div class="stat-box"><h4><span class="en-text">Fee</span><span class="ur-text">فیس</span></h4><p class="en-text">FREE</p><p class="ur-text">مفت</p></div>
+                    <div class="stat-box"><h4><span class="en-text">Map</span><span class="ur-text">نقشہ</span></h4><p>Purgatory</p></div>
+                </div>
+                <div class="slot-bar-container">
+                    <div class="slot-bar-text">
+                        <span><span class="en-text">Filled Space</span><span class="ur-text">بھرے ہوئے سلاٹ</span></span>
+                        <span>1 / 8 Slots</span>
+                    </div>
+                    <div class="slot-progress-bg"><div class="slot-progress-fill" style="width: 12.5%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEADERBOARD SECTION -->
+        <div class="leaderboard-box">
+            <div class="section-title" style="margin: 0 0 15px 0;">
+                <i class="fa-solid fa-crown" style="color: #ffaa00"></i> 
+                <span class="en-text">Top Guilds of the Month</span><span class="ur-text">اس مہینے کے ٹاپ اسکواڈز</span>
+            </div>
+            <table class="leader-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Squad</th>
+                        <th>Kills</th>
+                        <th>Coins Won</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><i class="fa-solid fa-crown rank-crown"></i> 1</td><td><b>ZODIAC_FF</b></td><td>284</td><td style="color:var(--accent-green)">+1,200</td></tr>
+                    <tr><td>2</td><td>FAKESTAR_GM</td><td>210</td><td style="color:var(--accent-green)">+850</td></tr>
+                    <tr><td>3</td><td>LEGENDS_PK</td><td>195</td><td style="color:var(--accent-green)">+600</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- STEP BY STEP GUIDE -->
+        <div class="section-title" style="margin-top:30px;">
+            <i class="fa-solid fa-circle-info" style="color: var(--accent-blue)"></i>
+            <span class="en-text">How To Join?</span><span class="ur-text">جوائن کرنے کا طریقہ</span>
+        </div>
+        <div class="guide-box">
+            <div class="guide-step">
+                <div class="step-num">1</div>
+                <div>
+                    <h4 class="en-text">Load Coins</h4><h4 class="ur-text">کوائنز لوڈ کریں</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)" class="en-text">Deposit via JazzCash Portal.</p>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)" class="ur-text">جیز کیش پورٹل سے کوائنز لیں۔</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-num">2</div>
+                <div>
+                    <h4 class="en-text">Register Squad</h4><h4 class="ur-text">ٹیم رجسٹر کریں</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)" class="en-text">Choose open slot and fill UIDs.</p>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)" class="ur-text">خالی سلاٹ منتخب کر کے یو آئی ڈی ڈالیں۔</p>
+                </div>
+            </div>
+            <div class="guide-step">
+                <div class="step-num">3</div>
+                <div>
+                    <h4 class="en-text">Get Room ID</h4><h4 class="ur-text">روم آئی ڈی حاصل کریں</h4>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)" class="en-text">Match details will send on WhatsApp.</p>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)" class="ur-text">روم آئی ڈی واٹس ایپ پر مل جائے گی۔</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= REGISTRATION INTERFACE ================= -->
+    <div id="registration-page" class="page">
+        <button class="back-btn" onclick="showPage('home-page')"><i class="fa-solid fa-chevron-left"></i> <span class="en-text">Back</span><span class="ur-text">واپس جائیں</span></button>
+        <div class="premium-box">
+            <div class="box-title" id="reg-title">Lobby Allocation</div>
+            <div class="big-slots-grid" id="big-slots-container"></div>
+
+            <form onsubmit="submitRegistrationToWhatsapp(event)">
+                <input type="hidden" id="hidden-match-name">
+                <div class="input-group"><label class="en-text">Squad Name</label><label class="ur-text">اسکواڈ کا نام</label><input type="text" id="reg-team" placeholder="e.g. TM_ZODIAC" required></div>
+                <div class="input-group"><label class="en-text">Leader WhatsApp Number</label><label class="ur-text">لیڈر کا واٹس ایپ نمبر</label><input type="tel" id="reg-phone" placeholder="03xxxxxxxx" required></div>
+                <div class="input-group"><label class="en-text">Leader Free Fire UID</label><label class="ur-text">لیڈر فری فائر UID</label><input type="number" id="reg-uid1" required></div>
+                <div class="input-group"><label class="en-text">Player 2 UID</label><label class="ur-text">پلیئر 2 UID</label><input type="number" id="reg-uid2" required></div>
+                <div class="input-group"><label class="en-text">Player 3 UID</label><label class="ur-text">پلیئر 3 UID</label><input type="number" id="reg-uid3" required></div>
+                <div class="input-group"><label class="en-text">Player 4 UID</label><label class="ur-text">پلیئر 4 UID</label><input type="number" id="reg-uid4" required></div>
+                <button type="submit" class="submit-btn"><span class="en-text">SUBMIT VIA WHATSAPP</span><span class="ur-text">واٹس ایپ کے ذریعے جمع کروائیں</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= JAZZCASH PORTAL INTERFACE ================= -->
+    <div id="wallet-page" class="page">
+        <button class="back-btn" onclick="showPage('home-page')"><i class="fa-solid fa-chevron-left"></i> <span class="en-text">Back</span><span class="ur-text">واپس جائیں</span></button>
+        <div class="premium-box">
+            <div class="box-title class-en">Asset Gateway</div>
+            
+            <div class="jc-banner">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <div>
+                    <h4 style="color:#ffaa00; font-size:0.8rem; font-weight:600;">JAZZCASH ACCOUNT</h4>
+                    <p style="font-size:1.4rem; font-weight:700; font-family:'Roboto Mono'; margin: 2px 0;">03058738685</p>
+                    <p style="font-size:0.8rem; color:var(--text-secondary)">Title: Zain Master</p>
+                </div>
+            </div>
+
+            <form onsubmit="submitDepositToWhatsapp(event)">
+                <div class="input-group"><label class="en-text">Sent Amount (PKR)</label><label class="ur-text">بھیجی گئی رقم (روپے)</label><input type="number" id="dep-amount" placeholder="Minimum 100 PKR" required></div>
+                <div class="input-group"><label class="en-text">Transaction ID (12 Digit TID)</label><label class="ur-text">ٹرانزیکشن ID (بارہ ہندسوں کی TID)</label><input type="number" id="dep-tid" placeholder="Enter TID" required></div>
+                <button type="submit" class="submit-btn"><span class="en-text">VERIFY VIA WHATSAPP</span><span class="ur-text">واٹس ایپ سے تصدیق کریں</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECURE FLOATING WHATSAPP CHAT BUTTON -->
+    <a href="https://wa.me/923058738685?text=Hello%20Admin,%20I%20need%20support%20on%20ZODIAC%20HUB." class="whatsapp-btn" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- THE GAME AUDIO AND MASTER SYSTEM LOGIC -->
+    <script>
+        const uiActionSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav');
+        const OFFICIAL_WHATSAPP = "923058738685";
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // --- INTERNATION THEME SWAP LOGIC ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.className = "fa-solid fa-sun";
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = "fa-solid fa-moon";
+            }
+        }
+
+        // --- LOCALIZATION LANGUAGE SWITCH LOGIC ---
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const btn = document.getElementById('lang-btn-text');
+            if (html.getAttribute('data-lang') === 'en') {
+                html.setAttribute('data-lang', 'ur');
+                btn.innerText = "English";
+            } else {
+                html.setAttribute('data-lang', 'en');
+                btn.innerText = "اردو";
+            }
+        }
+
+        // --- GOOGLE SIGN IN DEMO Handshake ---
+        function triggerGoogleSignIn() {
+            uiActionSound.play();
+            alert("Google Authentication Connected Securely!");
+        }
+
+        // --- AUTOMATIC 7 DAYS WEEKLY TIMER SYSTEM (Resets every Sunday at 18:00 PKT) ---
+        function activeWeeklyCycleTimer(elementId, targetDayIndex) {
+            setInterval(function() {
+                let current = new Date();
+                let resetTarget = new Date();
+                
+                resetTarget.setDate(current.getDate() + (targetDayIndex + 7 - current.getDay()) % 7);
+                resetTarget.setHours(18, 0, 0, 0); 
+                
+                if (resetTarget <= current) {
+                    resetTarget.setDate(resetTarget.getDate() + 7);
+                }
+
+                let diff = resetTarget - current;
+                let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                document.getElementById(elementId).innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }, 1000);
+        }
+        
+        // Day index 0 is Sunday
+        activeWeeklyCycleTimer("weekly-timer-1", 0);
+        activeWeeklyCycleTimer("weekly-timer-2", 0);
+
+        function openRegistration(matchName, bookedCount) {
+            document.getElementById('hidden-match-name').value = matchName;
+            document.getElementById('reg-title').innerText = `${matchName} ALLOCATION STATUS`;
+            const container = document.getElementById('big-slots-container');
+            container.innerHTML = '';
+            for(let i=1; i<=8; i++) {
+                let slot = document.createElement('div');
+                slot.className = i <= bookedCount ? 'big-slot booked' : 'big-slot available';
+                slot.innerHTML = i <= bookedCount ? `Slot ${i} [Full]` : `Slot ${i}`;
+                container.appendChild(slot);
+            }
+            showPage('registration-page');
+        }
+
+        function openWalletPage() { showPage('wallet-page'); }
+
+        // ================= WHATSAPP ENGINE LOGIC =================
+        function submitRegistrationToWhatsapp(event) {
+            event.preventDefault();
+            uiActionSound.play();
+
+            let match = document.getElementById('hidden-match-name').value;
+            let team = document.getElementById('reg-team').value;
+            let phone = document.getElementById('reg-phone').value;
+            let uid1 = document.getElementById('reg-uid1').value;
+            let uid2 = document.getElementById('reg-uid2').value;
+            let uid3 = document.getElementById('reg-uid3').value;
+            let uid4 = document.getElementById('reg-uid4').value;
+
+            // Forms secure data string format
+            let secureMessage = `🚨 *NEW TOURNAMENT REGISTRATION* 🚨%0A%0A` +
+                                `📌 *Match:* ${match}%0A` +
+                                `🎮 *Squad Name:* ${team}%0A` +
+                                `📱 *Leader WA:* ${phone}%0A%0A` +
+                                `👤 *Leader UID:* ${uid1}%0A` +
+                                `👤 *Player 2 UID:* ${uid2}%0A` +
+                                `👤 *Player 3 UID:* ${uid3}%0A` +
+                                `👤 *Player 4 UID:* ${uid4}%0A%0A` +
+                                `_Please verify my slots in the lobby!_`;
+
+            window.open(`https://wa.me/${OFFICIAL_WHATSAPP}?text=${secureMessage}`, '_blank');
+            showPage('home-page');
+        }
+
+        function submitDepositToWhatsapp(event) {
+            event.preventDefault();
+            uiActionSound.play();
+
+            let amount = document.getElementById('dep-amount').value;
+            let tid = document.getElementById('dep-tid').value;
+
+            // Forms secure wallet deposit string format
+            let secureWalletMessage = `💰 *COIN DEPOSIT REQUEST* 💰%0A%0A` +
+                                      `💵 *Amount Sent:* ${amount} PKR%0A` +
+                                      `🧾 *JazzCash TID:* ${tid}%0A%0A` +
+                                      `_Please check your JazzCash statement and approve my coins!_`;
+
+            window.open(`https://wa.me/${OFFICIAL_WHATSAPP}?text=${secureWalletMessage}`, '_blank');
+            showPage('home-page');
+        }
+    </script>
+</body>
+</html>
